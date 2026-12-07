@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { community, message, phone, phoneLink } from "@/data/store";
+import { sitePath } from "@/lib/site-path";
 
 export default function Footer() {
   return (
@@ -10,8 +11,8 @@ export default function Footer() {
           <a className="under" href={phoneLink}>{phone}</a>
         </div>
         <nav aria-label="Навигация в подвале">
-          <Link href="/catalog/">Каталог</Link><a href="/#about">О компании</a>
-          <a href="/#delivery">Доставка</a><a href="/#contacts">Контакты</a>
+          <Link href="/catalog/">Каталог</Link><a href={sitePath("/#about")}>О компании</a>
+          <a href={sitePath("/#delivery")}>Доставка</a><a href={sitePath("/#contacts")}>Контакты</a>
         </nav>
         <div>
           <a className="under" href={message}>Написать ВКонтакте</a>

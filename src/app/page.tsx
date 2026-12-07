@@ -4,6 +4,7 @@ import ProductCard from "@/components/product-card";
 import { selectProducts } from "@/data/catalog";
 import { community, message, phone, phoneLink, portfolio, post, stores } from "@/data/store";
 import scenes from "@/data/scenes.json";
+import { sitePath } from "@/lib/site-path";
 
 const scene = (key: string) => scenes.find((item) => item.key === key)!;
 const hero = scene("hero");
@@ -23,8 +24,8 @@ export default function Home() {
       <Motion />
       <section className="hero" aria-labelledby="hero-title">
         <picture className="hero-visual" data-parallax>
-          <source media="(max-width: 700px)" srcSet={mobile.image.src} />
-          <img src={hero.image.src} width={hero.image.width} height={hero.image.height} alt={hero.alt} fetchPriority="high" />
+          <source media="(max-width: 700px)" srcSet={sitePath(mobile.image.src)} />
+          <img src={sitePath(hero.image.src)} width={hero.image.width} height={hero.image.height} alt={hero.alt} fetchPriority="high" />
         </picture>
         <div className="hero-content shell">
           <h1 id="hero-title">
@@ -51,7 +52,7 @@ export default function Home() {
         </div>
         <figure className="editorial-photo" data-reveal>
           <div className="image-hover">
-            <img src={philosophy.image.src} width={philosophy.image.width} height={philosophy.image.height} loading="lazy" decoding="async" alt={philosophy.alt} />
+            <img src={sitePath(philosophy.image.src)} width={philosophy.image.width} height={philosophy.image.height} loading="lazy" decoding="async" alt={philosophy.alt} />
           </div>
           <figcaption><a href={post(philosophy.post)}>Фрезеровка фасада в проекте «Уюта»</a></figcaption>
         </figure>
@@ -70,7 +71,7 @@ export default function Home() {
               return (
                 <Link href={`/catalog/#category=${room.id}`} key={room.id} className="room">
                   <div className="room-photo image-hover" data-reveal>
-                    {photo && <img src={photo.src} width={photo.width} height={photo.height} loading="lazy" decoding="async" alt={product.title} />}
+                    {photo && <img src={sitePath(photo.src)} width={photo.width} height={photo.height} loading="lazy" decoding="async" alt={product.title} />}
                   </div>
                   <h3>{room.title}</h3>
                 </Link>
@@ -106,7 +107,7 @@ export default function Home() {
               return (
                 <figure key={key} className={`gallery-${key}`} data-reveal>
                   <a className="image-hover" href={post(item.post)}>
-                    <img src={item.image.src} width={item.image.width} height={item.image.height} alt={item.alt} loading="lazy" decoding="async" />
+                    <img src={sitePath(item.image.src)} width={item.image.width} height={item.image.height} alt={item.alt} loading="lazy" decoding="async" />
                   </a>
                   <figcaption>{title}</figcaption>
                 </figure>

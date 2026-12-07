@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { message } from "@/data/store";
+import { sitePath } from "@/lib/site-path";
 import styles from "./header.module.css";
 
 const links = [
@@ -28,7 +29,7 @@ export default function Header() {
         <nav className={styles.desktop} aria-label="Основная навигация">
           {links.map(({ href, title }) => href === "/catalog/"
             ? <Link key={href} href={href} aria-current={path.startsWith("/catalog") ? "page" : undefined}>{title}</Link>
-            : <a key={href} href={href}>{title}</a>)}
+            : <a key={href} href={sitePath(href)}>{title}</a>)}
         </nav>
         <a className={styles.contact} href={message}>Связаться</a>
         <button className={styles.menu} onClick={() => menu.current?.showModal()} aria-haspopup="dialog" aria-controls="mobile-menu">Меню <span aria-hidden="true" /></button>
@@ -41,7 +42,7 @@ export default function Header() {
         <nav aria-label="Мобильная навигация">
           {links.map(({ href, title }) => href === "/catalog/"
             ? <Link key={href} href={href} onClick={() => menu.current?.close()}>{title}</Link>
-            : <a key={href} href={href} onClick={() => menu.current?.close()}>{title}</a>)}
+            : <a key={href} href={sitePath(href)} onClick={() => menu.current?.close()}>{title}</a>)}
         </nav>
         <a className="button dark-button" href={message}>Написать ВКонтакте</a>
       </dialog>
