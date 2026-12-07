@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { message } from "@/data/store";
 import { sitePath } from "@/lib/site-path";
+import BrandLogo from "./brand-logo";
 import styles from "./header.module.css";
 
 const links = [
@@ -22,9 +23,9 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.row}>
-        <Link className={styles.brand} href="/">
-          <span>уют<span className={styles.mark}>.</span></span>
-          <small>мебельный салон<br />Казань</small>
+        <Link className={styles.brand} href="/" aria-label="Мебельный салон «Уют», Казань — главная">
+          <BrandLogo size={54} alt="" />
+          <span><strong>Уют</strong><small>Мебельный салон · Казань</small></span>
         </Link>
         <nav className={styles.desktop} aria-label="Основная навигация">
           {links.map(({ href, title }) => href === "/catalog/"
@@ -36,7 +37,7 @@ export default function Header() {
       </div>
       <dialog ref={menu} className={styles.dialog} id="mobile-menu" aria-label="Меню">
         <div className={styles.dialogHead}>
-          <span className={styles.brand}>уют<span className={styles.mark}>.</span></span>
+          <BrandLogo size={54} />
           <button onClick={() => menu.current?.close()} className={styles.close} autoFocus>Закрыть <span aria-hidden="true">×</span></button>
         </div>
         <nav aria-label="Мобильная навигация">

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { community, message, phone, phoneLink } from "@/data/store";
 import { sitePath } from "@/lib/site-path";
+import BrandLogo from "./brand-logo";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-top shell">
         <div>
+          <BrandLogo size={96} alt="" />
           <p>Мебельный салон «Уют»</p>
           <a className="under" href={phoneLink}>{phone}</a>
         </div>
@@ -19,7 +21,6 @@ export default function Footer() {
           <a href={community}>Сообщество магазина</a>
         </div>
       </div>
-      <div className="footer-word shell" aria-hidden="true">УЮТ<span>.</span></div>
       <div className="footer-note shell"><span>© {new Date().getFullYear()} «Уют», Казань</span><Link href="/information/">Информация о сайте</Link></div>
     </footer>
   );
