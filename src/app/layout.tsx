@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "Уют — мебельный салон в Казани", template: "%s | Уют, Казань" },
+  description: "Диваны, кровати, шкафы и мебель по индивидуальным размерам. Каталог мебельного салона «Уют» и адреса двух салонов в Казани.",
+  openGraph: { type: "website", locale: "ru_RU", siteName: "Уют, Казань" },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="ru">
+      <body>
+        <a className="skip" href="#main">К содержанию</a>
+        <Header />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

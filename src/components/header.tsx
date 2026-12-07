@@ -1,0 +1,47 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { message } from "@/data/store";
+import styles from "./header.module.css";
+
+const links = [
+  { href: "/catalog/", title: "Каталог" },
+  { href: "/#about", title: "О компании" },
+  { href: "/#delivery", title: "Доставка" },
+  { href: "/#contacts", title: "Контакты" },
+];
+
+export default function Header() {
+  const menu = useRef<HTMLDialogElement>(null);
+  const path = usePathname();
+  useEffect(() => { menu.current?.close(); }, [path]);
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.row}>
+        <Link className={styles.brand} href="/">
+          <span>уют<span className={styles.mark}>.</span></span>
+          <small>мебельный салон<br />Казань</small>
+        </Link>
+        <nav className={styles.desktop} aria-label="Основная навигация">
+          {links.map(({ href, title }) => <Link key={href} href={href} aria-current={path.startsWith("/catalog") && href === "/catalog/" ? "page" : undefined}>{title}</Link>)}
+        </nav>
+        <a className={styles.contact} href={message}>Связаться</a>
+        <button className={styles.menu} onClick={() => menu.current?.showModal()} aria-haspopup="dialog" aria-controls="mobile-menu">Меню <span aria-hidden="true" /></button>
+      </div>
+      <dialog ref={menu} className={styles.dialog} id="mobile-menu" aria-label="Меню">
+        <div className={styles.dialogHead}>
+          <span className={styles.brand}>уют<span className={styles.mark}>.</span></span>
+          <button onClick={() => menu.current?.close()} className={styles.close} autoFocus>Закрыть <span aria-hidden="true">×</span></button>
+        </div>
+        <nav aria-label="Мобильная навигация">
+          {links.map(({ href, title }) => <Link key={href} href={href} onClick={() => menu.current?.close()}>{title}</Link>)}
+        </nav>
+        <a className="button dark-button" href={message}>Написать ВКонтакте</a>
+      </dialog>
+    </header>
+  );
+}
+

@@ -1,0 +1,62 @@
+[
+  {
+    "key": "hero",
+    "post": 4608,
+    "alt": "Модульный диван «Монс» со светлой обивкой у окна",
+    "image": {
+      "src": "/media/scene-hero.webp",
+      "width": 1085,
+      "height": 1433
+    }
+  },
+  {
+    "key": "hero-mobile",
+    "post": 4608,
+    "alt": "",
+    "image": {
+      "src": "/media/scene-hero-mobile.webp",
+      "width": 720,
+      "height": 951
+    }
+  },
+  {
+    "key": "philosophy",
+    "post": 4600,
+    "alt": "Рельефная фрезеровка фасада в кофейном оттенке",
+    "image": {
+      "src": "/media/scene-philosophy.webp",
+      "width": 1100,
+      "height": 1467
+    }
+  },
+  {
+    "key": "wardrobe",
+    "post": 4612,
+    "alt": "Гардеробная со стеклянным фасадом и подсветкой",
+    "image": {
+      "src": "/media/scene-wardrobe.webp",
+      "width": 1200,
+      "height": 1600
+    }
+  },
+  {
+    "key": "living",
+    "post": 4600,
+    "alt": "Тумба с фрезеровкой в реализованном проекте",
+    "image": {
+      "src": "/media/scene-living.webp",
+      "width": 900,
+      "height": 1200
+    }
+  },
+  {
+    "key": "kids",
+    "post": 4597,
+    "alt": "Рабочая зона, стол и системы хранения в детской",
+    "image": {
+      "src": "/media/scene-kids.webp",
+      "width": 1086,
+      "height": 1448
+    }
+  }
+]
