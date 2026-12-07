@@ -33,10 +33,13 @@ export default function Home() {
             <span className="mask"><span>хочется жить.</span></span>
           </h1>
           <p>Диваны, кровати и мебель<br className="desktop-break" /> по индивидуальным размерам.</p>
-          <Link className="button light-button" href="/catalog/">Смотреть каталог</Link>
+          <div className="hero-actions">
+            <Link className="button light-button" href="/catalog/">Смотреть каталог</Link>
+            <a className="hero-shortcut under" href="#categories">Выбрать категорию</a>
+          </div>
         </div>
         <div className="hero-credit">
-          <a href={post(hero.post)}>Диван «Монс»</a>
+          <a href={post(hero.post)}>Диван «Монс» во ВКонтакте</a>
         </div>
       </section>
 
@@ -54,10 +57,10 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="rooms section-pad" aria-labelledby="rooms-title">
+      <section className="rooms section-pad" aria-labelledby="categories">
         <div className="shell">
           <div className="section-head">
-            <h2 id="rooms-title" className="display" data-reveal>Мебель для дома</h2>
+            <h2 id="categories" className="display" tabIndex={-1} data-reveal>Мебель для дома</h2>
             <Link href="/catalog/" className="under">Все категории</Link>
           </div>
           <div className="rooms-grid">
@@ -113,8 +116,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell company section-pad" id="about" aria-labelledby="about-title">
-        <h2 id="about-title" className="display" data-reveal>О компании</h2>
+      <section className="shell company section-pad" aria-labelledby="about">
+        <h2 id="about" className="display" tabIndex={-1} data-reveal>О компании</h2>
         <div>
           <p className="company-lead">Более 20 лет создаём уют в Казани.</p>
           <p>В двух салонах «Уют» представлены мягкая и корпусная мебель. Для индивидуальных проектов команда выезжает на замер, помогает подобрать материалы и разрабатывает конфигурацию под помещение.</p>
@@ -122,9 +125,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="delivery" id="delivery" aria-labelledby="delivery-title">
+      <section className="delivery" aria-labelledby="delivery">
         <div className="shell company">
-          <h2 id="delivery-title" className="display" data-reveal>Доставка<br />и сборка</h2>
+          <h2 id="delivery" className="display" tabIndex={-1} data-reveal>Доставка<br />и сборка</h2>
           <div>
             <p>У салона можно заказать доставку, подъём и сборку. Сроки и стоимость зависят от заказа и адреса. Уточните условия у консультанта.</p>
             <a className="under" href={message}>Уточнить условия доставки</a>
@@ -132,9 +135,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell contacts section-pad" id="contacts" aria-labelledby="contacts-title">
+      <section className="shell contacts section-pad" aria-labelledby="contacts">
         <div className="section-head">
-          <h2 id="contacts-title" className="display" data-reveal>Ждём вас<br />в Казани.</h2>
+          <h2 id="contacts" className="display" tabIndex={-1} data-reveal>Ждём вас<br />в Казани.</h2>
           <div className="contacts-direct"><a className="under" href={phoneLink}>{phone}</a><a href={message} className="button dark-button">Написать ВКонтакте</a></div>
         </div>
         <div className="store-grid">

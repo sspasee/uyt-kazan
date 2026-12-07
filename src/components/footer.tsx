@@ -10,8 +10,8 @@ export default function Footer() {
           <a className="under" href={phoneLink}>{phone}</a>
         </div>
         <nav aria-label="Навигация в подвале">
-          <Link href="/catalog/">Каталог</Link><Link href="/#about">О компании</Link>
-          <Link href="/#delivery">Доставка</Link><Link href="/#contacts">Контакты</Link>
+          <Link href="/catalog/">Каталог</Link><a href="/#about">О компании</a>
+          <a href="/#delivery">Доставка</a><a href="/#contacts">Контакты</a>
         </nav>
         <div>
           <a className="under" href={message}>Написать ВКонтакте</a>

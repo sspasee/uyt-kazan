@@ -26,7 +26,9 @@ export default function Header() {
           <small>мебельный салон<br />Казань</small>
         </Link>
         <nav className={styles.desktop} aria-label="Основная навигация">
-          {links.map(({ href, title }) => <Link key={href} href={href} aria-current={path.startsWith("/catalog") && href === "/catalog/" ? "page" : undefined}>{title}</Link>)}
+          {links.map(({ href, title }) => href === "/catalog/"
+            ? <Link key={href} href={href} aria-current={path.startsWith("/catalog") ? "page" : undefined}>{title}</Link>
+            : <a key={href} href={href}>{title}</a>)}
         </nav>
         <a className={styles.contact} href={message}>Связаться</a>
         <button className={styles.menu} onClick={() => menu.current?.showModal()} aria-haspopup="dialog" aria-controls="mobile-menu">Меню <span aria-hidden="true" /></button>
@@ -37,7 +39,9 @@ export default function Header() {
           <button onClick={() => menu.current?.close()} className={styles.close} autoFocus>Закрыть <span aria-hidden="true">×</span></button>
         </div>
         <nav aria-label="Мобильная навигация">
-          {links.map(({ href, title }) => <Link key={href} href={href} onClick={() => menu.current?.close()}>{title}</Link>)}
+          {links.map(({ href, title }) => href === "/catalog/"
+            ? <Link key={href} href={href} onClick={() => menu.current?.close()}>{title}</Link>
+            : <a key={href} href={href} onClick={() => menu.current?.close()}>{title}</a>)}
         </nav>
         <a className="button dark-button" href={message}>Написать ВКонтакте</a>
       </dialog>
