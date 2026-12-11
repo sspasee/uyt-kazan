@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { sitePath } from "@/lib/site-path";
+import { CheckoutProvider } from "@/integrations/checkout/provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,9 +17,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ru">
       <body>
         <a className="skip" href="#main">К содержанию</a>
-        <Header />
-        <main id="main" tabIndex={-1}>{children}</main>
-        <Footer />
+        <CheckoutProvider>
+          <Header />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer />
+        </CheckoutProvider>
       </body>
     </html>
   );

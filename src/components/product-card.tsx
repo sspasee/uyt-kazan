@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { categoryName, priceLabel, type ProductSummary } from "@/data/product";
+import { categoryName, type ProductSummary } from "@/data/product";
+import { CheckoutPrice, ProductAction } from "@/integrations/checkout/controls";
 import { sitePath } from "@/lib/site-path";
 
 export default function ProductCard({ product, heading: Heading = "h3" }: { product: ProductSummary; heading?: "h2" | "h3" }) {
@@ -13,9 +14,10 @@ export default function ProductCard({ product, heading: Heading = "h3" }: { prod
         <div className="product-copy">
           <p className="small muted">{categoryName(product.category)}</p>
           <Heading>{product.title}</Heading>
-          <p className="price">{priceLabel(product.price)}</p>
         </div>
       </Link>
+      <CheckoutPrice id={product.id} className="price checkout-card-price" />
+      <ProductAction id={product.id} />
     </article>
   );
 }

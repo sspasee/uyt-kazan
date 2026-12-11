@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { message } from "@/data/store";
 import { sitePath } from "@/lib/site-path";
+import { CartButton } from "@/integrations/checkout/controls";
 import BrandLogo from "./brand-logo";
 import styles from "./header.module.css";
 
@@ -32,8 +33,11 @@ export default function Header() {
             ? <Link key={href} href={href} aria-current={path.startsWith("/catalog") ? "page" : undefined}>{title}</Link>
             : <a key={href} href={sitePath(href)}>{title}</a>)}
         </nav>
-        <a className={styles.contact} href={message}>Связаться</a>
-        <button className={styles.menu} onClick={() => menu.current?.showModal()} aria-haspopup="dialog" aria-controls="mobile-menu">Меню <span aria-hidden="true" /></button>
+        <div className={styles.actions}>
+          <CartButton className={styles.cart} />
+          <a className={styles.contact} href={message}>Связаться</a>
+          <button className={styles.menu} onClick={() => menu.current?.showModal()} aria-haspopup="dialog" aria-controls="mobile-menu">Меню <span aria-hidden="true" /></button>
+        </div>
       </div>
       <dialog ref={menu} className={styles.dialog} id="mobile-menu" aria-label="Меню">
         <div className={styles.dialogHead}>

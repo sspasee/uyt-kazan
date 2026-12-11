@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import ProductCard from "./product-card";
 import type { ProductSummary } from "@/data/product";
+import { useCheckout } from "@/integrations/checkout/provider";
+import { checkoutSku } from "@/integrations/checkout/sku.mjs";
 import styles from "./catalog.module.css";
 
 const empty = { category: "", q: "", min: "", max: "", sort: "" };
@@ -15,6 +17,8 @@ export default function Catalog({ products, categories }: {
 }) {
   const [filters, setFilters] = useState(empty);
   const [limit, setLimit] = useState(24);
+  const { status, catalog } = useCheckout();
+  const livePrices = status === "ready";
 
   useEffect(() => {
     const read = () => {
@@ -43,23 +47,29 @@ export default function Catalog({ products, categories }: {
 
   const min = filters.min === "" ? 0 : Number(filters.min);
   const max = filters.max === "" ? Infinity : Number(filters.max);
-  const invalid = min > max || min < 0 || max < 0;
+  const invalid = livePrices && (min > max || min < 0 || max < 0);
   const results = useMemo(() => {
     if (invalid) return [];
     const query = normalize(filters.q);
+    const price = (id: number) => catalog.get(checkoutSku(id))?.price || null;
     const found = products.filter((p) => {
       if (filters.category && p.category !== filters.category) return false;
       if (query && !normalize(p.title).includes(query)) return false;
-      if (filters.min || filters.max) return p.price !== null && p.price >= min && p.price <= max;
+      if (livePrices && (filters.min || filters.max)) {
+        const cents = price(p.id);
+        return cents !== null && cents / 100 >= min && cents / 100 <= max;
+      }
       return true;
     });
-    if (filters.sort) found.sort((a, b) => {
-      if (a.price === null) return b.price === null ? 0 : 1;
-      if (b.price === null) return -1;
-      return filters.sort === "asc" ? a.price - b.price : b.price - a.price;
+    if (livePrices && filters.sort) found.sort((a, b) => {
+      const first = price(a.id);
+      const second = price(b.id);
+      if (first === null) return second === null ? 0 : 1;
+      if (second === null) return -1;
+      return filters.sort === "asc" ? first - second : second - first;
     });
     return found;
-  }, [filters, invalid, min, max, products]);
+  }, [catalog, filters, invalid, livePrices, min, max, products]);
   const count = plural.select(results.length);
   const active = Object.values(filters).some(Boolean);
 
@@ -76,13 +86,13 @@ export default function Catalog({ products, categories }: {
           <label className={styles.search}>Поиск по названию
             <input type="search" value={filters.q} placeholder="Например, «Диван»" onChange={(e) => update({ ...filters, q: e.target.value })} />
           </label>
-          <fieldset className={styles.priceFields}>
+          <fieldset className={styles.priceFields} disabled={!livePrices}>
             <legend>Цена, ₽</legend>
             <label><span className="sr-only">Цена от</span><input type="number" min="0" inputMode="numeric" placeholder="От" aria-invalid={invalid} value={filters.min} onChange={(e) => update({ ...filters, min: e.target.value })} /></label>
             <label><span className="sr-only">Цена до</span><input type="number" min="0" inputMode="numeric" placeholder="До" aria-invalid={invalid} value={filters.max} onChange={(e) => update({ ...filters, max: e.target.value })} /></label>
           </fieldset>
           <label className={styles.sort}>Сортировка
-            <select value={filters.sort} onChange={(e) => update({ ...filters, sort: e.target.value })}>
+            <select value={filters.sort} disabled={!livePrices} onChange={(e) => update({ ...filters, sort: e.target.value })}>
               <option value="">По порядку витрины</option>
               <option value="asc">Сначала дешевле</option>
               <option value="desc">Сначала дороже</option>

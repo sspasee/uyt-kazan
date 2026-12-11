@@ -18,7 +18,7 @@ export interface Product {
 }
 
 
-export type ProductSummary = Pick<Product, "id" | "slug" | "title" | "category" | "price" | "images">;
+export type ProductSummary = Pick<Product, "id" | "slug" | "title" | "category" | "images">;
 export const categories = [
   { id: "sofas", name: "Диваны и кресла" },
   { id: "bedroom", name: "Кровати и спальни" },
@@ -31,7 +31,5 @@ export const categories = [
 ];
 
 export const categoryName = (id: string) => categories.find((category) => category.id === id)?.name ?? "Мебель";
-export const priceLabel = (price: number | null) =>
-  price === null ? "Цена по запросу" : `${new Intl.NumberFormat("ru-RU").format(price)} ₽`;
 
 

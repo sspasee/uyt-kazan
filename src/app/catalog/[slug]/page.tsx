@@ -4,8 +4,8 @@ import Link from "next/link";
 import ProductCard from "@/components/product-card";
 import ProductGallery from "@/components/product-gallery";
 import { products } from "@/data/catalog";
-import { categoryName, priceLabel } from "@/data/product";
-import { message } from "@/data/store";
+import { categoryName } from "@/data/product";
+import { CheckoutPrice, ProductAction } from "@/integrations/checkout/controls";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
   return {
     title: product.title,
-    description: `${product.title} в каталоге салона «Уют». ${priceLabel(product.price)}. Казань.`,
+    description: `${product.title} в каталоге салона «Уют». Казань.`,
   };
 }
 
@@ -40,9 +40,8 @@ export default async function ProductPage({ params }: Props) {
         <ProductGallery key={product.id} photos={product.images} title={product.title} />
         <div className="detail-content">
           <h1 className="display">{product.title}</h1>
-          <p className="detail-price">{priceLabel(product.price)}</p>
-          {product.price !== null && <p className="small muted">{product.priceNeedsReview ? "Цена из ВКонтакте. Уточните стоимость и комплектацию перед заказом." : "Цена опубликована в витрине ВКонтакте."}</p>}
-          <a className="button dark-button" href={message}>Узнать о наличии</a>
+          <CheckoutPrice id={product.id} className="detail-price" />
+          <ProductAction id={product.id} />
           {product.description && <div className="detail-description">
             <h2>Описание</h2>
             <p>{product.description}</p>

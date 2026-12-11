@@ -1,0 +1,33 @@
+{
+  "name": "Уют Казань",
+  "origins": ["https://example.com"],
+  "require_positive_price": true,
+  "fields": {
+    "name": { "label": "Имя", "required": true, "type": "text" },
+    "phone": { "label": "Телефон", "required": true, "type": "tel" },
+    "email": { "label": "Электронная почта", "type": "email" },
+    "comment": { "label": "Комментарий", "type": "text" }
+  },
+  "delivery": {
+    "pickup": { "label": "Самовывоз", "price": 0 },
+    "courier": { "label": "Доставка — стоимость согласует менеджер", "price": null, "address": true }
+  },
+  "payments": ["cod"],
+  "terms": "Принимаю условия покупки. Менеджер подтвердит заказ и согласует получение. При самовывозе укажите удобный салон в комментарии.",
+  "consents": {
+    "personal": "Даю согласие на обработку контактных данных для выполнения заказа."
+  },
+  "theme": {
+    "accent": "#22221f",
+    "background": "#f5f3ee",
+    "text": "#22221f",
+    "panel": "#e5e0d7",
+    "muted": "#615e57",
+    "rule": "#c4beb3",
+    "font": "Manrope, Segoe UI, Arial, sans-serif",
+    "button": "filled",
+    "radius": "0px",
+    "layout": "columns",
+    "logo": "https://example.com/media/uyt-logo.webp"
+  }
+}
