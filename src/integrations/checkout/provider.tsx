@@ -27,11 +27,18 @@ const key = process.env.NEXT_PUBLIC_CHECKOUT_STORE_KEY;
 const configured = Boolean(base && key);
 let clientPromise: Promise<Client> | undefined;
 
+let sdkAttempt = 0;
+
 function connect() {
   clientPromise ??= (async () => {
     if (!base || !key) throw new Error("Корзина недоступна");
     const url = new URL("/sdk.mjs", base);
-    const { CheckoutClient } = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ url.href) as {
+    // A failed module import can stay cached until the page is reloaded.
+    if (sdkAttempt) url.searchParams.set("retry", String(sdkAttempt));
+    const { CheckoutClient } = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ url.href).catch((error: unknown) => {
+      sdkAttempt++;
+      throw error;
+    }) as {
       CheckoutClient: new (options: { base: string; key: string }) => Client;
     };
     return new CheckoutClient({ base, key }).init();
@@ -50,6 +57,7 @@ interface Checkout {
   error: string;
   addItem(sku: string): Promise<void>;
   openCart(): Promise<void>;
+  retry(): void;
 }
 
 const CheckoutContext = createContext<Checkout | null>(null);
@@ -123,6 +131,13 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
     };
   }, [refreshCart, refreshCatalog, updateCart]);
 
+  function retry() {
+    setStatus("loading");
+    setError("");
+    void refreshCatalog();
+    void refreshCart();
+  }
+
   async function addItem(sku: string) {
     try {
       await (await connect()).addItem(sku, 1);
@@ -149,7 +164,7 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <CheckoutContext.Provider value={{ configured, status, catalog, count, error, addItem, openCart }}>
+    <CheckoutContext.Provider value={{ configured, status, catalog, count, error, addItem, openCart, retry }}>
       {children}
     </CheckoutContext.Provider>
   );

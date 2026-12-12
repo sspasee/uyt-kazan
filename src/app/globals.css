@@ -92,6 +92,7 @@ figcaption a:hover{text-decoration:underline;}
 .checkout-product-action .button{min-height:44px;padding-inline:14px;text-align:center;}
 .checkout-product-action .button:disabled,.checkout-cart button:disabled{opacity:.65;}
 .checkout-product-action [role=status]:empty{position:absolute;}
+.checkout-retry{min-height:44px;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 .checkout-cart{position:relative;}
 .checkout-cart-count{font-variant-numeric:tabular-nums;}
 .checkout-cart-error{position:absolute;z-index:1;right:0;top:calc(100% + 6px);width:min(235px,60vw);padding:8px 10px;background:var(--paper);border:1px solid var(--line);}

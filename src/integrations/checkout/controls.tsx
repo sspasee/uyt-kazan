@@ -19,7 +19,7 @@ export function CheckoutPrice({ id, className }: { id: number; className: string
 
 export function ProductAction({ id }: { id: number }) {
   const offer = useOffer(id);
-  const { status, addItem } = useCheckout();
+  const { configured, status, addItem, retry } = useCheckout();
   const adding = useRef(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -43,9 +43,14 @@ export function ProductAction({ id }: { id: number }) {
 
   return (
     <div className="checkout-product-action" aria-busy={busy || status === "loading"}>
-      {available || busy
+      {status === "loading" && !busy
+        ? <button className="button dark-button" type="button" disabled>Загрузка…</button>
+        : available || busy
         ? <button className="button dark-button" type="button" onClick={add} disabled={busy}>{busy ? "Добавляем…" : "В корзину"}</button>
         : <a className="button dark-button" href={message}>Узнать о наличии</a>}
+      {configured && status === "offline" && (
+        <button type="button" className="checkout-retry small" onClick={retry}>Повторить подключение</button>
+      )}
       <span className="small" role="status">{notice}</span>
     </div>
   );
