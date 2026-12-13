@@ -22,6 +22,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
         </CheckoutProvider>
+import { CartProvider } from "@/components/shop/cart-state";
+import "@/components/shop/shop.css";
+        <CartProvider>
+        </CartProvider>
+        <span className="demo-badge">Пример</span>
       </body>
     </html>
   );
